@@ -1,3 +1,32 @@
+:root{
+    --bg-color: #ffffff;
+    --surface-color:#f4f6f9;
+    --text-main: #1a1d20;
+    --primary-blue:#004b93;
+    --accent-cyan: #00d2e6;
+    --border-color:#e2e6ea;
+}
+
+*{
+    box-sizing:border-box;
+    margin: 0;
+    padding:0;
+}
+
+body{
+    font-family: Urbanist,sans-sefif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height:1.65;
+    font-size: 16px;
+}
+
+
+header{
+    background: var(--primary-blue);
+}
+
+
 .navbar{
     display:flex;
     align-items:center;
