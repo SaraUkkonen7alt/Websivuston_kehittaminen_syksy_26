@@ -431,7 +431,7 @@
       background: rgb(234 244 252 / 62%);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
       .highlights {
         grid-template-columns: 1fr;
       }
