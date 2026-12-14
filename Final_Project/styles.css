@@ -97,3 +97,47 @@ main{
 .content p{
     color: var(--muted-text);
 }
+
+.table-wrap{
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-wrap table{
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.table-wrap th,
+.table-wrap td{
+    width: 33.333%;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border: 1px solid var(--border-color);
+}
+
+.table-wrap th{
+    background-color: var(--primary-blue);
+    color: #ffffff;
+}
+
+.facts + .facts{
+    margin-top: 2.5rem;
+}
+
+.responsive-nav .nav-list {
+      display: flex;
+      list-style: none;
+    }
+    
+    @media (max-width: 600px) {
+      .responsive-nav .nav-list {
+        display: none;
+      }
+    
+      .responsive-nav .menu-toggle {
+        display: block;
+      }
+    }
+    
