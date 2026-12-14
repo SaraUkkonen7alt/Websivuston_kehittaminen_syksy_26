@@ -431,10 +431,6 @@
       background: rgb(234 244 252 / 62%);
     }
 
-    .table-wrap tbody tr:hover {
-      background: rgb(216 236 251 / 78%);
-    }
-
     @media (max-width: 600px) {
       .highlights {
         grid-template-columns: 1fr;
