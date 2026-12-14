@@ -1,14 +1,505 @@
-.responsive-nav .nav-list {
+:root {
+      --wfc-blue: #075cA6;
+      --wfc-dark-blue: #04345f;
+      --wfc-light-blue: #eaf4fc;
+      --wfc-white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Urbanist", Arial, sans-serif;
+      background: var(--wfc-white);
+      color: #15324a;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Nineties Headline", Georgia, serif;
+    }
+
+    body.evolution-page {
+      background:
+        linear-gradient(rgb(255 255 255 / 55%), rgb(255 255 255 / 55%)),
+        url("Floorball_game.jpg") center / cover fixed no-repeat;
+    }
+
+    body.wfc-page {
+      background:
+        linear-gradient(rgb(255 255 255 / 38%), rgb(255 255 255 / 38%)),
+        url("images.jpeg") center / cover fixed no-repeat;
+    }
+
+    .responsive-nav {
+      background: var(--wfc-blue);
+      padding: 12px 20px;
+    }
+
+    .responsive-nav .nav-list {
       display: flex;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
       list-style: none;
     }
-    
+
+    .menu-toggle,
+    .menu-label {
+      display: none;
+    }
+
+    .responsive-nav .nav-list a {
+      display: block;
+      padding: 10px 14px;
+      color: var(--wfc-white);
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .responsive-nav .nav-list a:hover,
+    .responsive-nav .nav-list a.active {
+      background: var(--wfc-white);
+      color: var(--wfc-blue);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+      padding: 24px;
+      background: var(--wfc-light-blue);
+      border-left: 6px solid var(--wfc-blue);
+    }
+
+    .wfc-page .hero {
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+
+    .home-page .hero,
+    .home-page .facts {
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+
+    .positions-page .hero {
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+
+    .home-image {
+      display: block;
+      width: 100%;
+      max-height: 480px;
+      margin-top: 20px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .evolution-page .timeline-item {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .hero h1,
+    .facts h2 {
+      color: var(--wfc-dark-blue);
+    }
+
+    main > h1 {
+      margin: 0 0 28px;
+      color: var(--wfc-dark-blue);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 8px 0 8px 34px;
+    }
+
+    .timeline::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 10px;
+      width: 4px;
+      background: var(--wfc-blue);
+      border-radius: 4px;
+      content: "";
+    }
+
+    .timeline-item {
+      position: relative;
+      margin: 0 0 24px;
+      padding: 20px 24px;
+      background: var(--wfc-light-blue);
+      border: 1px solid #b9d7ef;
+      border-left: 5px solid var(--wfc-blue);
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgb(4 52 95 / 10%);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 25px;
+      left: -39px;
+      width: 16px;
+      height: 16px;
+      background: var(--wfc-white);
+      border: 4px solid var(--wfc-blue);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .timeline-content h2 {
+      margin: 0 0 10px;
+      color: var(--wfc-dark-blue);
+    }
+
+    .timeline-content p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .positions-section {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .positions-section > h2 {
+      color: var(--wfc-dark-blue);
+    }
+
+    .court {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      background: #eaf4fc;
+      border: 4px solid var(--wfc-blue);
+      border-radius: 12%;
+    }
+
+    .court-center-line {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      border-top: 2px solid #8bb9dd;
+    }
+
+    .court-center-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18%;
+      aspect-ratio: 1;
+      border: 2px solid #8bb9dd;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .court-goal {
+      position: absolute;
+      left: 50%;
+      width: 12%;
+      height: 5%;
+      background: var(--wfc-dark-blue);
+      border: 2px solid var(--wfc-white);
+      border-radius: 3px;
+      transform: translateX(-50%);
+    }
+
+    .goal-opponent {
+      top: 0;
+    }
+
+    .goal-team {
+      bottom: 0;
+    }
+
+    .player,
+    .legend-marker {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: var(--wfc-white);
+      font-size: 0.9rem;
+      font-weight: bold;
+      border: 2px solid var(--wfc-white);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgb(4 52 95 / 25%);
+    }
+
+    .player {
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+
+    .forward,
+    .forward-marker {
+      background: #6699bb;
+    }
+
+    .defender,
+    .defender-marker {
+      background: var(--wfc-dark-blue);
+    }
+
+    .goalkeeper,
+    .goalkeeper-marker {
+      background: #16835d;
+    }
+
+    .forward-left {
+      top: 27%;
+      left: 27%;
+    }
+
+    .forward-center {
+      top: 19%;
+      left: 50%;
+    }
+
+    .forward-right {
+      top: 27%;
+      left: 73%;
+    }
+
+    .defender-left {
+      top: 63%;
+      left: 39%;
+    }
+
+    .defender-right {
+      top: 63%;
+      left: 61%;
+    }
+
+    .goalkeeper {
+      top: 86%;
+      left: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 0.72rem;
+    }
+
+    .position-legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin: 18px 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .position-legend li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-marker {
+      width: 30px;
+      height: 30px;
+      font-size: 0.75rem;
+    }
+
+    .position-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 16px;
+    }
+
+    .position-card {
+      padding: 18px;
+      color: var(--wfc-white);
+      background: var(--wfc-blue);
+      border-radius: 6px;
+    }
+
+    .position-card h3 {
+      margin: 0 0 8px;
+    }
+
+    .position-card p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .facts {
+      margin-bottom: 30px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .highlights > h2 {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--wfc-dark-blue);
+    }
+
+    .highlights .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px;
+      background: var(--wfc-blue);
+      color: var(--wfc-white);
+      border: 1px solid var(--wfc-dark-blue);
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgb(4 52 95 / 15%);
+    }
+
+    .highlights .card h3 {
+      margin: 0 0 10px;
+      color: var(--wfc-white);
+    }
+
+    .highlights .card p {
+      margin: 0 0 18px;
+      line-height: 1.6;
+    }
+
+    .highlights .card a {
+      margin-top: auto;
+      padding: 9px 14px;
+      background: var(--wfc-white);
+      color: var(--wfc-blue);
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .highlights .card a:hover {
+      background: var(--wfc-light-blue);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 2px solid rgb(7 92 166 / 70%);
+      border-radius: 6px;
+      background: rgb(255 255 255 / 62%);
+      backdrop-filter: blur(1px);
+    }
+
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-wrap th,
+    .table-wrap td {
+      padding: 12px 16px;
+      text-align: left;
+      border: 1px solid #b9d7ef;
+    }
+
+    .table-wrap th {
+      background: rgb(7 92 166 / 78%);
+      color: var(--wfc-white);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .table-wrap tbody tr:nth-child(even) {
+      background: rgb(234 244 252 / 62%);
+    }
+
+    .table-wrap tbody tr:hover {
+      background: rgb(216 236 251 / 78%);
+    }
+
     @media (max-width: 600px) {
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .responsive-nav {
+        padding: 8px;
+      }
+
+      .menu-toggle {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      .menu-label {
+        display: block;
+        width: fit-content;
+        padding: 8px 12px;
+        background: var(--wfc-white);
+        color: var(--wfc-blue);
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .menu-toggle:focus-visible + .menu-label {
+        outline: 3px solid #ffda44;
+        outline-offset: 3px;
+      }
+
       .responsive-nav .nav-list {
         display: none;
+        padding-top: 8px;
       }
-    
-      .responsive-nav .menu-toggle {
-        display: block;
+
+      .menu-toggle:checked + .menu-label + .nav-list {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .responsive-nav .nav-list a {
+        border: 1px solid var(--wfc-white);
+      }
+
+      .table-wrap th,
+      .table-wrap td {
+        padding: 10px;
+      }
+
+      .player {
+        width: 34px;
+        height: 34px;
+        font-size: 0.75rem;
+      }
+
+      .goalkeeper {
+        width: 40px;
+        height: 40px;
+        font-size: 0.65rem;
       }
     }

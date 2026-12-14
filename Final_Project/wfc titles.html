@@ -6,18 +6,19 @@
     <title>Floorball </title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="wfc-page">
 <header>
-  <nav class="responsive-nav">
-      <button class="menu-toggle">☰ Menu</button>
+  <nav class="responsive-nav" aria-label="Main navigation">
+      <input class="menu-toggle" type="checkbox" id="menu-toggle">
+      <label class="menu-label" for="menu-toggle"><span aria-hidden="true">☰</span> Menu</label>
       <ul class="nav-list">
         <li><a href="index.html">HOME</a></li>
         <li><a href="evolution.html">EVOLUTION</a></li>
         <li><a href="positions.html">POSITIONS</a></li>
-        <li><a href="wfc titles.html">WFC Titles</a></li>
+        <li><a class="active" href="wfc titles.html" aria-current="page">WFC Titles</a></li>
       </ul>
     </nav>
-<header
+</header>
 
 <main>
     <section class="hero">
@@ -29,18 +30,16 @@
     <h2>Men's World Championships</h2>
     <div class="table-wrap">
         <table>
-        <thead>
-            <tr>
-                <th>Year</th>
-                <th>Country</th>
-                <th>Champion</th>
-            </tr>
             <thead>
-                <tbody>
                 <tr>
-                </tbody>
+                    <th>Year</th>
+                    <th>Country</th>
+                    <th>Champion</th>
+                </tr>
+            </thead>
+            <tbody>
                     <tr><td>1996</td><td>Sweden</td><td>Sweden</td></tr>
-                    <tr><td>1998</td><td>Czech Republic</td><td>Sweden/td></tr>
+                    <tr><td>1998</td><td>Czech Republic</td><td>Sweden</td></tr>
                     <tr><td>2000</td><td>Norway</td><td>Sweden</td></tr>
                     <tr><td>2002</td><td>Finland</td><td>Sweden</td></tr>
                     <tr><td>2004</td><td>Switzerland</td><td>Sweden</td></tr>
@@ -55,7 +54,8 @@
                     <tr><td>2022</td><td>Switzerland</td><td>Sweden</td></tr>
                     <tr><td>2024</td><td>Sweden</td><td>Finland</td></tr>
                     <tr><td>2026</td><td>Finland</td><td>Czech Republic</td></tr>
-            </table>
+            </tbody>
+        </table>
         </div>
     </section>
 
@@ -92,3 +92,5 @@
     </section>
 
 </main>
+</body>
+</html>

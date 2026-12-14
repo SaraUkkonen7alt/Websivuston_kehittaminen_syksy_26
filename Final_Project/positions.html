@@ -6,15 +6,60 @@
     <title>Floorball </title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="positions-page">
 <header>
-<nav class="responsive-nav">
-      <button class="menu-toggle">☰ Menu</button>
+<nav class="responsive-nav" aria-label="Main navigation">
+      <input class="menu-toggle" type="checkbox" id="menu-toggle">
+      <label class="menu-label" for="menu-toggle"><span aria-hidden="true">☰</span> Menu</label>
       <ul class="nav-list">
         <li><a href="index.html">HOME</a></li>
         <li><a href="evolution.html">EVOLUTION</a></li>
-        <li><a href="positions.html">POSITIONS</a></li>
+        <li><a class="active" href="positions.html" aria-current="page">POSITIONS</a></li>
         <li><a href="wfc titles.html">WFC Titles</a></li>
       </ul>
     </nav>
-<header
+</header>
+<main>
+    <section class="hero">
+        <h1>Floorball Positions</h1>
+        <p>A floorball team has five field players and a goalkeeper. This diagram shows a simple formation with three forwards and two defenders.</p>
+    </section>
+
+    <section class="positions-section" aria-labelledby="formation-title">
+        <h2 id="formation-title">Player positions on the court</h2>
+        <div class="court" role="img" aria-label="Floorball court formation: three forwards, two defenders, and one goalkeeper">
+            <div class="court-center-line"></div>
+            <div class="court-center-circle"></div>
+            <div class="court-goal goal-opponent"></div>
+            <div class="court-goal goal-team"></div>
+            <span class="player forward forward-left">F</span>
+            <span class="player forward forward-center">F</span>
+            <span class="player forward forward-right">F</span>
+            <span class="player defender defender-left">D</span>
+            <span class="player defender defender-right">D</span>
+            <span class="player goalkeeper">GK</span>
+        </div>
+        <ul class="position-legend" aria-label="Position key">
+            <li><span class="legend-marker forward-marker">F</span> Forward</li>
+            <li><span class="legend-marker defender-marker">D</span> Defender</li>
+            <li><span class="legend-marker goalkeeper-marker">GK</span> Goalkeeper</li>
+        </ul>
+
+        <div class="position-cards">
+            <article class="position-card">
+                <h3>Forwards</h3>
+                <p>Forwards create scoring chances, move into open space, and put pressure on the opposing team.</p>
+            </article>
+            <article class="position-card">
+                <h3>Defenders</h3>
+                <p>Defenders protect their own goal, block shots, and help start attacks with accurate passes.</p>
+            </article>
+            <article class="position-card">
+                <h3>Goalkeeper</h3>
+                <p>The goalkeeper guards the goal and works with the defenders to stop the other team from scoring.</p>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>
